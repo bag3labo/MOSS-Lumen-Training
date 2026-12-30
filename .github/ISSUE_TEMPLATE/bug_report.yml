@@ -1,0 +1,50 @@
+name: Report a bug / 提交问题
+description: Report a MOSS Lumen training, loading, or generation issue.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Chinese is welcome. This report will be public. Remove credentials, private paths, and unpublished training material.
+        可以用中文填写。这里的内容会公开，请删掉密钥、私人路径和未公开的训练素材。
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did it happen? / 出现在哪一步？
+      options:
+        - Training or resume / 训练或续训
+        - Loading the adapter / 加载权重
+        - Image generation / 出图
+        - Other or unsure / 其他或不确定
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened? / 出现了什么问题？
+      description: What did you expect, and what did you see instead? 请说明预期结果和实际表现。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      description: Describe the shortest way to trigger the issue. If it happens intermittently, tell us how often. 如无法稳定复现，请写下出现频率。
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup / 运行环境
+      description: Include what you know. 请尽量写明所用版本和参数。
+      placeholder: |
+        Base model and precision / 底模及精度
+        Lumen version or training step / 版本或步数
+        Trainer or ComfyUI version / 训练器或 ComfyUI 版本
+        GPU and VRAM / 显卡及显存
+        Relevant settings, prompt or seed / 相关参数、提示词或种子
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or examples / 日志或示例
+      description: Paste the first error and nearby lines, or attach a safe example. 可贴首条报错及前后几行，或上传已脱敏的示例。
